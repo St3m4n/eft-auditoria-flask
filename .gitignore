@@ -4,3 +4,5 @@ __pycache__/
 .env
 reports/tmp/
 .pytest_cache/
+reports/tmp_*.log
+reports/despues/zap.yaml
