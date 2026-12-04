@@ -3,20 +3,21 @@ platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\patri\D
 cachedir: .pytest_cache
 rootdir: C:\Users\patri\Desktop\ciber entrega 3\Ciber entrega transversal\eft-auditoria-flask
 plugins: platformdirs-4.14.9
-collecting ... collected 13 items
+collecting ... collected 14 items
 
 tests/test_seguridad.py::test_sqli_no_bypassea_login PASSED              [  7%]
-tests/test_seguridad.py::test_login_valido_funciona PASSED               [ 15%]
-tests/test_seguridad.py::test_password_hash_es_pbkdf2 PASSED             [ 23%]
-tests/test_seguridad.py::test_debug_desactivado PASSED                   [ 30%]
-tests/test_seguridad.py::test_formulario_login_incluye_csrf PASSED       [ 38%]
-tests/test_seguridad.py::test_post_sin_csrf_es_rechazado PASSED          [ 46%]
-tests/test_seguridad.py::test_rate_limit_en_login PASSED                 [ 53%]
-tests/test_seguridad.py::test_cookie_httponly_y_samesite PASSED          [ 61%]
-tests/test_seguridad.py::test_logout_limpia_sesion PASSED                [ 69%]
-tests/test_seguridad.py::test_comentario_demasiado_largo_rechazado PASSED [ 76%]
-tests/test_seguridad.py::test_cabeceras_de_seguridad PASSED              [ 84%]
-tests/test_seguridad.py::test_admin_requiere_rol_admin PASSED            [ 92%]
-tests/test_seguridad.py::test_xss_en_comentario_es_escapado PASSED       [100%]
+tests/test_seguridad.py::test_login_valido_funciona PASSED               [ 14%]
+tests/test_seguridad.py::test_password_hash_es_pbkdf2 PASSED             [ 21%]
+tests/test_seguridad.py::test_debug_desactivado PASSED                   [ 28%]
+tests/test_seguridad.py::test_formulario_login_incluye_csrf PASSED       [ 35%]
+tests/test_seguridad.py::test_post_sin_csrf_es_rechazado PASSED          [ 42%]
+tests/test_seguridad.py::test_rate_limit_en_login PASSED                 [ 50%]
+tests/test_seguridad.py::test_cookie_httponly_y_samesite PASSED          [ 57%]
+tests/test_seguridad.py::test_logout_limpia_sesion PASSED                [ 64%]
+tests/test_seguridad.py::test_comentario_demasiado_largo_rechazado PASSED [ 71%]
+tests/test_seguridad.py::test_cabeceras_de_seguridad PASSED              [ 78%]
+tests/test_seguridad.py::test_admin_requiere_rol_admin PASSED            [ 85%]
+tests/test_seguridad.py::test_xss_en_comentario_es_escapado PASSED       [ 92%]
+tests/test_seguridad.py::test_eventos_de_seguridad_se_registran PASSED   [100%]
 
-============================= 13 passed in 4.96s ==============================
+============================= 14 passed in 5.98s ==============================

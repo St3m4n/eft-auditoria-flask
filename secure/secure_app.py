@@ -24,7 +24,7 @@ from flask import (Flask, abort, g, redirect, render_template, request,
                    session, url_for)
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
-from flask_wtf.csrf import CSRFProtect
+from flask_wtf.csrf import CSRFError, CSRFProtect
 from werkzeug.security import check_password_hash
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
@@ -98,6 +98,19 @@ def cabeceras_seguridad(resp):
     )
     resp.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
     return resp
+
+
+# --- Eventos de seguridad: bloqueos y rechazos -----------------------------
+@app.errorhandler(429)
+def demasiadas_peticiones(e):
+    log_evento("rate_limit_excedido", ruta=request.path, limite=e.description)
+    return "Demasiados intentos. Intenta nuevamente más tarde.", 429
+
+
+@app.errorhandler(CSRFError)
+def csrf_invalido(e):
+    log_evento("csrf_rechazado", ruta=request.path, motivo=e.description)
+    return "Solicitud rechazada: token CSRF ausente o inválido.", 400
 
 
 # --- Rutas -----------------------------------------------------------------

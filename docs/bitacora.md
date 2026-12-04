@@ -6,13 +6,13 @@ Repositorio: https://github.com/St3m4n/eft-auditoria-flask
 | # | Actividad | Herramienta / Evidencia | Resultado |
 |---|---|---|---|
 | 1 | Recepción y revisión del código fuente | `vulnerable/vulnerable_flask_app.py`, `create_db.py` | Línea base establecida (commit `78ba433`) |
-| 2 | Análisis estático (SAST) | OWASP ZAP, Bandit, pip-audit | 2 hallazgos Bandit, SQLi High en ZAP (commit `ccca71d`) |
-| 3 | Análisis dinámico (DAST) | OWASP ZAP full scan autenticado | 1 High + 6 Medium + varias Low |
+| 2 | Análisis estático (SAST) y de dependencias (SCA) | Bandit, pip-audit | 2 hallazgos Bandit, 0 CVE (commit `ccca71d`) |
+| 3 | Análisis dinámico (DAST) | OWASP ZAP full scan autenticado | 1 High (SQLi) + 6 Medium + 7 Low |
 | 4 | Explotación controlada | `exploits/poc_exploits.py` | SQLi, CSRF, fuerza bruta y debug CONFIRMADOS (commit `d01d539`) |
 | 5 | Diseño de correcciones | Programación defensiva | 8 vulnerabilidades mitigadas |
 | 6 | Implementación app segura | `secure/secure_app.py` + plantillas | Consultas parametrizadas, PBKDF2, CSRF, rate-limit, cabeceras |
-| 7 | Pruebas automatizadas | pytest (`tests/test_seguridad.py`) | 13/13 pruebas en verde (commit `f154792`) |
-| 8 | Re-escaneo post-remediación | Bandit, pip-audit, OWASP ZAP | Bandit 0 hallazgos, ZAP 0 FAIL, SQLi PASS |
+| 7 | Pruebas automatizadas | pytest (`tests/test_seguridad.py`) | 14/14 pruebas en verde (commit `f154792`) |
+| 8 | Re-escaneo post-remediación | Bandit, pip-audit, OWASP ZAP | Bandit 0 hallazgos, ZAP sin alertas High, SQLi PASS |
 | 9 | Automatización CI/CD | GitHub Actions + Dependabot | Pipeline DevSecOps operativo (commit `877577b`) |
 | 10 | Documentación final | Informe + plan de seguridad | Entrega completa |
 

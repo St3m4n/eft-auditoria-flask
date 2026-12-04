@@ -129,3 +129,16 @@ def test_xss_en_comentario_es_escapado(client):
     r = client.get("/dashboard")
     assert b"<script>alert(1)</script>" not in r.data
     assert b"&lt;script&gt;" in r.data  # escapado por Jinja
+
+
+# Monitoreo — los eventos de seguridad quedan registrados ---------------------
+def test_eventos_de_seguridad_se_registran(client, caplog):
+    caplog.set_level("INFO", logger="seguridad")
+    secure_app.app.config["RATELIMIT_ENABLED"] = True
+    secure_app.limiter.reset()
+    for _ in range(6):
+        _login(client, "admin", "malo")
+    secure_app.app.config["RATELIMIT_ENABLED"] = False
+    texto = caplog.text
+    assert "login_fallido" in texto
+    assert "rate_limit_excedido" in texto
